@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Tiket Gangguan</h1>
+    <div class="sub">{{ tiket_aktif }} AKTIF · {{ belum_ditangani }} BELUM DITANGANI</div>
+  </div>
+  <div class="top-actions">
+    <a href="{% url 'tambah_data' %}" class="btn btn-primary">+ Tiket Baru</a>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th>Pelanggan</th><th>Masalah</th><th>Prioritas</th><th>Status</th><th>Ditugaskan</th></tr></thead>
+    <tbody>
+      {% for tiket in tiket_list %}
+      <tr>
+        <td>
+          <div class="cust">
+            <div class="av">{{ tiket.pelanggan.inisial }}</div>
+            <div><b>{{ tiket.pelanggan.nama }}</b><span>{{ tiket.pelanggan.alamat }}</span></div>
+          </div>
+        </td>
+        <td>{{ tiket.masalah }}</td>
+        <td style="font-family:var(--mono); {% if tiket.prioritas == 'tinggi' %}color:var(--danger);{% elif tiket.prioritas == 'sedang' %}color:var(--amber);{% else %}color:var(--text-dim);{% endif %}">
+          {{ tiket.get_prioritas_display }}
+        </td>
+        <td>
+          {% if tiket.status == 'selesai' %}
+            <span class="badge online"><span class="dt"></span>Selesai</span>
+          {% elif tiket.status == 'diproses' %}
+            <span class="badge pending"><span class="dt"></span>Diproses</span>
+          {% else %}
+            <span class="badge offline"><span class="dt"></span>Belum ditangani</span>
+          {% endif %}
+        </td>
+        <td>{{ tiket.ditugaskan_ke }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center; color:var(--text-dim); padding:24px;">Belum ada tiket gangguan.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

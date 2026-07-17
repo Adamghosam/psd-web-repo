@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Tambah Data</h1>
+    <div class="sub">PILIH JENIS DATA YANG INGIN DITAMBAHKAN</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-body" style="padding-bottom:0;">
+    <div class="field">
+      <label>Jenis data</label>
+      <div class="radio-group">
+        <div class="radio-card selected" data-form="pelanggan"><b>Pelanggan Baru</b>Data pemasangan & paket</div>
+        <div class="radio-card" data-form="transaksi"><b>Transaksi Keuangan</b>Pemasukan / pengeluaran</div>
+        <div class="radio-card" data-form="tiket"><b>Tiket Gangguan</b>Laporan gangguan pelanggan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM: PELANGGAN -->
+<div class="panel" id="form-pelanggan">
+  <div class="panel-head"><h3>Data Pelanggan Baru</h3><span class="note">SEMUA FIELD WAJIB DIISI</span></div>
+  <div class="panel-body">
+    <form action="{% url 'pelanggan_create' %}" method="post" class="form-grid">
+      {% csrf_token %}
+      <div class="field">
+        <label>Nama pelanggan</label>
+        {{ pelanggan_form.nama }}
+        {{ pelanggan_form.nama.errors }}
+      </div>
+      <div class="field">
+        <label>Nomor HP / WhatsApp</label>
+        {{ pelanggan_form.nomor_hp }}
+        {{ pelanggan_form.nomor_hp.errors }}
+      </div>
+      <div class="field span-2">
+        <label>Alamat pemasangan</label>
+        {{ pelanggan_form.alamat }}
+        {{ pelanggan_form.alamat.errors }}
+      </div>
+      <div class="field">
+        <label>Paket internet</label>
+        {{ pelanggan_form.paket }}
+        {{ pelanggan_form.paket.errors }}
+      </div>
+      <div class="field">
+        <label>Tanggal pemasangan</label>
+        {{ pelanggan_form.tanggal_pasang }}
+        {{ pelanggan_form.tanggal_pasang.errors }}
+      </div>
+      <div class="field">
+        <label>Layanan tambahan</label>
+        {{ pelanggan_form.layanan_tambahan }}
+        {{ pelanggan_form.layanan_tambahan.errors }}
+      </div>
+      <div class="field">
+        <label>Status pembayaran awal</label>
+        {{ pelanggan_form.status_tagihan }}
+        {{ pelanggan_form.status_tagihan.errors }}
+      </div>
+      <div class="field span-2">
+        <label>Catatan teknisi</label>
+        {{ pelanggan_form.catatan }}
+        {{ pelanggan_form.catatan.errors }}
+      </div>
+      <div class="field span-2 form-actions">
+        <button type="reset" class="btn btn-ghost">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Pelanggan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- FORM: TRANSAKSI -->
+<div class="panel" id="form-transaksi" style="display:none;">
+  <div class="panel-head"><h3>Catat Transaksi Keuangan</h3><span class="note">MASUK / KELUAR</span></div>
+  <div class="panel-body">
+    <form action="{% url 'transaksi_create' %}" method="post" class="form-grid">
+      {% csrf_token %}
+      <div class="field span-2">
+        <label>Jenis transaksi</label>
+        {{ transaksi_form.jenis }}
+        <div class="radio-group">
+          <div class="radio-card selected" data-tx="masuk"><b>Pemasukan</b>Pembayaran, komisi, dll.</div>
+          <div class="radio-card" data-tx="keluar"><b>Pengeluaran</b>Operasional, gaji, alat.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tanggal</label>
+        {{ transaksi_form.tanggal }}
+        {{ transaksi_form.tanggal.errors }}
+      </div>
+      <div class="field">
+        <label>Nominal (Rp)</label>
+        {{ transaksi_form.nominal }}
+        {{ transaksi_form.nominal.errors }}
+      </div>
+      <div class="field">
+        <label>Kategori</label>
+        {{ transaksi_form.kategori }}
+        {{ transaksi_form.kategori.errors }}
+      </div>
+      <div class="field">
+        <label>Metode</label>
+        {{ transaksi_form.metode }}
+        {{ transaksi_form.metode.errors }}
+      </div>
+      <div class="field span-2">
+        <label>Keterangan</label>
+        {{ transaksi_form.keterangan }}
+        {{ transaksi_form.keterangan.errors }}
+      </div>
+      <div class="field span-2 form-actions">
+        <button type="reset" class="btn btn-ghost">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- FORM: TIKET -->
+<div class="panel" id="form-tiket" style="display:none;">
+  <div class="panel-head"><h3>Buat Tiket Gangguan</h3><span class="note">DARI LAPORAN PELANGGAN</span></div>
+  <div class="panel-body">
+    <form action="{% url 'tiket_create' %}" method="post" class="form-grid">
+      {% csrf_token %}
+      <div class="field">
+        <label>Pelanggan</label>
+        {{ tiket_form.pelanggan }}
+        {{ tiket_form.pelanggan.errors }}
+      </div>
+      <div class="field">
+        <label>Prioritas</label>
+        {{ tiket_form.prioritas }}
+        {{ tiket_form.prioritas.errors }}
+      </div>
+      <div class="field span-2">
+        <label>Deskripsi masalah</label>
+        {{ tiket_form.masalah }}
+        {{ tiket_form.masalah.errors }}
+      </div>
+      <div class="field">
+        <label>Ditugaskan ke</label>
+        {{ tiket_form.ditugaskan_ke }}
+        {{ tiket_form.ditugaskan_ke.errors }}
+      </div>
+      <div class="field">
+        <label>Estimasi selesai</label>
+        {{ tiket_form.estimasi_selesai }}
+        {{ tiket_form.estimasi_selesai.errors }}
+      </div>
+      <div class="field span-2 form-actions">
+        <button type="reset" class="btn btn-ghost">Batal</button>
+        <button type="submit" class="btn btn-primary">Buat Tiket</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // default value untuk field jenis transaksi
+  const jenisInput = document.querySelector('input[name="jenis"]');
+  if (jenisInput && !jenisInput.value) {
+    jenisInput.value = 'masuk';
+  }
+
+  // pilih jenis data di halaman Tambah Data
+  document.querySelectorAll('.radio-card[data-form]').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      document.querySelectorAll('.radio-card[data-form]').forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+      ['pelanggan','transaksi','tiket'].forEach(f=>{
+        document.getElementById('form-'+f).style.display = (f === card.dataset.form) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // pilih jenis transaksi (masuk/keluar)
+  document.querySelectorAll('.radio-card[data-tx]').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      document.querySelectorAll('.radio-card[data-tx]').forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+      if (jenisInput) {
+        jenisInput.value = card.dataset.tx;
+      }
+    });
+  });
+</script>
+{% endblock %}

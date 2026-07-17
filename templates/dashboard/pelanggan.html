@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Pelanggan</h1>
+    <div class="sub">{{ total }} TERDAFTAR · {{ online }} AKTIF ONLINE</div>
+  </div>
+  <div class="top-actions">
+    <form action="{% url 'pelanggan' %}" method="get" class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" name="q" placeholder="Cari nama/alamat…" value="{{ search }}">
+    </form>
+    <a href="{% url 'tambah_data' %}" class="btn btn-primary">+ Pelanggan Baru</a>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th>Pelanggan</th><th>Paket</th><th>Status</th><th>Tagihan</th><th></th></tr></thead>
+    <tbody>
+      {% for p in pelanggan_list %}
+      <tr>
+        <td>
+          <div class="cust">
+            <div class="av">{{ p.inisial }}</div>
+            <div><b>{{ p.nama }}</b><span>{{ p.alamat }}</span></div>
+          </div>
+        </td>
+        <td>{{ p.get_paket_display }}</td>
+        <td>
+          {% if p.status_koneksi == 'online' %}
+            <span class="badge online"><span class="dt"></span>Online</span>
+          {% else %}
+            <span class="badge offline"><span class="dt"></span>Offline</span>
+          {% endif %}
+        </td>
+        <td style="font-family:var(--mono); {% if p.status_tagihan == 'jatuh_tempo' %}color:var(--danger);{% elif p.status_tagihan == 'menunggu' %}color:var(--amber);{% endif %}">
+          {{ p.get_status_tagihan_display }}
+        </td>
+        <td>
+          <div class="row-actions">
+            <a href="{% url 'tambah_data' %}" class="icon-btn" title="Edit">✎</a>
+            <div class="icon-btn" title="Opsi">⋯</div>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center; color:var(--text-dim); padding:24px;">Belum ada data pelanggan yang sesuai.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

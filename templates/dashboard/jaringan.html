@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Jaringan</h1>
+    <div class="sub">{{ total_nodes }} NODE · {{ nodes_online }} ONLINE · {{ nodes_offline }} GANGGUAN</div>
+  </div>
+  <div class="top-actions">
+    <a href="{% url 'jaringan' %}" class="btn btn-ghost">Refresh Status</a>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="lbl">Uptime 30 Hari</div><b>{{ uptime }}%</b></div>
+  <div class="stat-card"><div class="lbl">Bandwidth Terpakai</div><b>420 Mbps</b></div>
+  <div class="stat-card"><div class="lbl">Node Aktif</div><b>{{ nodes_online }} / {{ total_nodes }}</b></div>
+  <div class="stat-card"><div class="lbl">Rata-rata Latensi</div><b>18 ms</b></div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h3>Status Node</h3><span class="note">TERAKHIR DICEK BARUSAN</span></div>
+  {% for node in nodes %}
+    <div class="node-row">
+      <div class="node-dot {% if node.status == 'on' %}on{% else %}off{% endif %}"></div>
+      <div class="node-info">
+        <b>{{ node.nama }}</b>
+        <span>{{ node.deskripsi }}</span>
+      </div>
+      <div class="node-meta" {% if node.status == 'off' %}style="color:var(--danger);"{% endif %}>
+        {% if node.status == 'on' %}
+          {{ node.jumlah_klien }} klien · {{ node.latensi }}
+        {% else %}
+          {{ node.info_tambahan|default:"Terputus / Offline" }}
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div style="padding:24px; text-align:center; color:var(--text-dim);">Belum ada node jaringan terdaftar.</div>
+  {% endfor %}
+</div>
+{% endblock %}

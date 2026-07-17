@@ -1,0 +1,45 @@
+# 1. Database Lokal Django
+db.sqlite3
+db.sqlite3-journal
+
+# 2. Virtual Environment Python
+venv/
+env/
+.env/
+myenv/
+__pypackages__/
+
+# 3. Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 4. Environment Variables & Rahasia
+.env
+*.env
+*.env.local
+
+# 5. Django Static & Media Files
+/media/
+/staticfiles/
+/static_root/
+
+# 6. IDE & Text Editor Cache
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 7. OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+
+# 8. Log Files
+*.log

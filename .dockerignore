@@ -1,0 +1,28 @@
+# Git & Documentation
+.git
+.gitignore
+*.md
+
+# Virtual Environments
+venv/
+env/
+.env/
+myenv/
+__pypackages__/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Local SQLite & Temporary files
+*.sqlite3
+*.sqlite3-journal
+*.log
+
+# IDE & OS cache
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

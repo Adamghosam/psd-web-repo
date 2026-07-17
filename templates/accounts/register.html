@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar — RTWNet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-layout">
+
+  <div class="auth-side">
+    <div class="brand"><span class="dot"></span>RTWNet</div>
+    <div class="side-copy">
+      <h2>Daftarkan lingkungan Anda sebagai mitra RTWNet.</h2>
+      <ul>
+        <li><span class="tick">—</span>Kelola internet, PPOB, CCTV, dan IPTV dalam satu dashboard</li>
+        <li><span class="tick">—</span>Pantau pemasukan & pengeluaran secara real-time</li>
+        <li><span class="tick">—</span>Tanpa kontrak tahunan, mulai kapan saja</li>
+      </ul>
+    </div>
+    <span class="status-chip"><span class="dt"></span>PENDAFTARAN TERBUKA</span>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="brand-mobile"><span style="width:9px; height:9px; border-radius:50%; background:var(--signal); display:inline-block;"></span>RTWNet</div>
+      <span class="eyebrow">Admin Panel</span>
+      <h1>Buat akun admin</h1>
+      <p class="sub">Isi data berikut untuk mengelola jaringan RTWNet Anda.</p>
+
+      {% if form.errors %}
+        <div class="messages">
+          <li class="error">Mohon periksa kembali isian form Anda.</li>
+        </div>
+      {% endif %}
+
+      <form action="{% url 'register' %}" method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="field">
+            <label>Nama lengkap</label>
+            {{ form.nama_lengkap }}
+            {{ form.nama_lengkap.errors }}
+          </div>
+          <div class="field">
+            <label>Nomor HP / WhatsApp</label>
+            {{ form.nomor_hp }}
+            {{ form.nomor_hp.errors }}
+          </div>
+          <div class="field span-2">
+            <label>Email</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+          </div>
+          <div class="field span-2">
+            <label>Nama wilayah / RT-RW</label>
+            {{ form.nama_wilayah }}
+            {{ form.nama_wilayah.errors }}
+          </div>
+          <div class="field">
+            <label>Kata sandi</label>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+          </div>
+          <div class="field">
+            <label>Ulangi kata sandi</label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+          </div>
+        </div>
+        <p class="hint">Kata sandi minimal 8 karakter, kombinasi huruf dan angka.</p>
+
+        <div class="terms">
+          <input type="checkbox" id="agree" required>
+          <label for="agree">Saya menyetujui <a href="#">Syarat & Ketentuan</a> serta <a href="#">Kebijakan Privasi</a> RTWNet.</label>
+        </div>
+
+        <button type="submit" class="btn-full">Buat Akun</button>
+      </form>
+
+      <p class="foot-note">Sudah punya akun? <a href="{% url 'login' %}">Masuk di sini</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

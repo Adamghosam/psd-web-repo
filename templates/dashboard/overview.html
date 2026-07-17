@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Ringkasan</h1>
+    <div class="sub">{{ now|date:"l"|upper }} · {{ now|date:"d M Y"|upper }} · UPDATE TERAKHIR {{ now|date:"H:i" }}</div>
+  </div>
+  <div class="top-actions">
+    <form action="{% url 'pelanggan' %}" method="get" class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" name="q" placeholder="Cari pelanggan…" value="">
+    </form>
+    <a href="{% url 'tambah_data' %}" class="btn btn-primary">+ Pelanggan Baru</a>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="lbl">Total Pelanggan</div>
+    <b>{{ total_pelanggan }}</b>
+    <div class="trend up">▲ 12 bulan ini</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Pendapatan Bulan Ini</div>
+    <b>Rp {{ pemasukan_bulan|floatformat:0 }}</b>
+    <div class="trend up">▲ 6.4%</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Tagihan Belum Lunas</div>
+    <b>{{ tagihan_belum_lunas }}</b>
+    <div class="trend down">▲ 4 dari bulan lalu</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Uptime Jaringan</div>
+    <b>{{ uptime }}%</b>
+    <div class="trend up">30 hari terakhir</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Pendapatan 6 Bulan Terakhir</h3>
+    <span class="note">DALAM PERSENTASE TERHADAP BULAN TERBAIK</span>
+  </div>
+  <div class="panel-body">
+    <div class="chart">
+      {% for item in chart_data %}
+        <div class="bar-col">
+          <div class="bar" style="height:{{ item.persen }}%; {% if forloop.last %}background:linear-gradient(180deg, var(--signal), #2e7a63);{% endif %}"></div>
+          <span>{{ item.bulan }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Tiket Gangguan Terbaru</h3>
+    <span class="note">{{ tiket_aktif }} AKTIF</span>
+  </div>
+  <table>
+    <thead><tr><th>Pelanggan</th><th>Masalah</th><th>Status</th><th>Waktu</th></tr></thead>
+    <tbody>
+      {% for tiket in tiket_terbaru %}
+      <tr>
+        <td>
+          <div class="cust">
+            <div class="av">{{ tiket.pelanggan.inisial }}</div>
+            <div><b>{{ tiket.pelanggan.nama }}</b><span>{{ tiket.pelanggan.alamat }}</span></div>
+          </div>
+        </td>
+        <td>{{ tiket.masalah }}</td>
+        <td>
+          {% if tiket.status == 'selesai' %}
+            <span class="badge online"><span class="dt"></span>Selesai</span>
+          {% elif tiket.status == 'diproses' %}
+            <span class="badge pending"><span class="dt"></span>Diproses</span>
+          {% else %}
+            <span class="badge offline"><span class="dt"></span>Belum ditangani</span>
+          {% endif %}
+        </td>
+        <td style="font-family:var(--mono); color:var(--text-dim);">{{ tiket.waktu_lapor|date:"H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" style="text-align:center; color:var(--text-dim); padding:24px;">Belum ada tiket gangguan.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

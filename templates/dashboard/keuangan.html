@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Keuangan</h1>
+    <div class="sub">{{ now|date:"F Y"|upper }} · ARUS KAS GABUNGAN SEMUA LAYANAN</div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-ghost" onclick="alert('Mengekspor laporan keuangan bulanan...')">Ekspor Laporan</button>
+    <a href="{% url 'tambah_data' %}" class="btn btn-primary">+ Catat Transaksi</a>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="lbl">Pemasukan Bulan Ini</div>
+    <b>Rp {{ pemasukan|floatformat:0 }}</b>
+    <div class="trend up">▲ 8.1% dari bulan lalu</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Pengeluaran Bulan Ini</div>
+    <b>Rp {{ pengeluaran|floatformat:0 }}</b>
+    <div class="trend down">▲ Bandwidth & gaji teknisi</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Laba Bersih</div>
+    <b>Rp {{ laba|floatformat:0 }}</b>
+    <div class="trend up">▲ {{ margin }}% margin</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Kas Tersedia</div>
+    <b>Rp {{ kas|floatformat:0 }}</b>
+    <div class="trend up">Per hari ini</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Pemasukan per Layanan</h3>
+    <span class="note">{{ now|date:"F Y"|upper }}</span>
+  </div>
+  <div class="panel-body">
+    <div class="chart">
+      {% for item in chart_layanan %}
+        <div class="bar-col">
+          <div class="bar" style="height:{{ item.persen }}%; {% if not forloop.first %}background:linear-gradient(180deg, var(--signal), #2e7a63);{% endif %}"></div>
+          <span>{{ item.kategori }}</span>
+        </div>
+      {% empty %}
+        <div style="width:100%; text-align:center; color:var(--text-dim); padding:40px;">Belum ada data pemasukan bulan ini.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Riwayat Transaksi</h3>
+    <span class="note">20 TERBARU</span>
+  </div>
+  <table>
+    <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr></thead>
+    <tbody>
+      {% for tx in transaksi_terbaru %}
+      <tr>
+        <td style="font-family:var(--mono); color:var(--text-dim);">{{ tx.tanggal|date:"d M" }}</td>
+        <td>{{ tx.keterangan }}</td>
+        <td>{{ tx.get_kategori_display }}</td>
+        <td>
+          {% if tx.jenis == 'masuk' %}
+            <span class="badge online"><span class="dt"></span>Masuk</span>
+          {% else %}
+            <span class="badge offline"><span class="dt"></span>Keluar</span>
+          {% endif %}
+        </td>
+        <td style="font-family:var(--mono); {% if tx.jenis == 'keluar' %}color:var(--danger);{% endif %}">
+          {% if tx.jenis == 'masuk' %}+{% else %}-{% endif %} Rp{{ tx.nominal|floatformat:0 }}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center; color:var(--text-dim); padding:24px;">Belum ada catatan transaksi.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk — RTWNet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-layout">
+
+  <div class="auth-side">
+    <div class="brand"><span class="dot"></span>RTWNet</div>
+    <div class="side-copy">
+      <h2>Sistem manajemen RT-RW Net terintegrasi & hemat biaya.</h2>
+      <ul>
+        <li><span class="tick">—</span>Pantau status node & koneksi pelanggan real-time</li>
+        <li><span class="tick">—</span>Otomasi tagihan bulanan & pengingat WhatsApp</li>
+        <li><span class="tick">—</span>Kelola pemasukan dari berbagai layanan (Internet, PPOB, CCTV)</li>
+      </ul>
+    </div>
+    <span class="status-chip"><span class="dt"></span>SISTEM ONLINE · VERSI 2.4</span>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="brand-mobile"><span style="width:9px; height:9px; border-radius:50%; background:var(--signal); display:inline-block;"></span>RTWNet</div>
+      <span class="eyebrow">Admin Panel</span>
+      <h1>Masuk ke dashboard</h1>
+      <p class="sub">Gunakan akun admin yang telah terdaftar di sistem.</p>
+
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <form action="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" method="post">
+        {% csrf_token %}
+        <div class="field">
+          <label>Email / Username</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+        <div class="field">
+          <label>Kata sandi</label>
+          {{ form.password }}
+          {{ form.password.errors }}
+        </div>
+        <button type="submit" class="btn-full">Masuk</button>
+      </form>
+
+      <p class="foot-note">Belum punya akun mitra? <a href="{% url 'register' %}">Daftar sekarang</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

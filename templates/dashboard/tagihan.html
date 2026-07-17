@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="topbar">
+  <div>
+    <h1>Tagihan</h1>
+    <div class="sub">{{ now|date:"F Y"|upper }} · {{ lunas_count }} LUNAS · {{ belum_lunas_count }} BELUM LUNAS</div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-ghost" onclick="alert('Mengekspor data ke format CSV...')">Ekspor CSV</button>
+    <button class="btn btn-primary" onclick="alert('Pengingat WhatsApp otomatis dikirim ke pelanggan belum lunas.')">Kirim Pengingat</button>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="lbl">Total Tertagih</div>
+    <b>Rp {{ total_tertagih|floatformat:0 }}</b>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Sudah Dibayar</div>
+    <b>Rp {{ sudah_bayar|floatformat:0 }}</b>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Belum Dibayar</div>
+    <b>Rp {{ belum_bayar|floatformat:0 }}</b>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Jatuh Tempo Hari Ini</div>
+    <b>{{ jatuh_tempo_hari_ini }}</b>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead><tr><th>Pelanggan</th><th>Paket</th><th>Nominal</th><th>Status</th><th>Jatuh Tempo</th></tr></thead>
+    <tbody>
+      {% for t in tagihan_list %}
+      <tr>
+        <td>
+          <div class="cust">
+            <div class="av">{{ t.pelanggan.inisial }}</div>
+            <div><b>{{ t.pelanggan.nama }}</b><span>{{ t.pelanggan.alamat }}</span></div>
+          </div>
+        </td>
+        <td>{{ t.pelanggan.get_paket_display }}</td>
+        <td style="font-family:var(--mono);">Rp{{ t.nominal|floatformat:0 }}</td>
+        <td>
+          {% if t.status == 'lunas' %}
+            <span class="badge online"><span class="dt"></span>Lunas</span>
+          {% elif t.status == 'terlambat' %}
+            <span class="badge offline"><span class="dt"></span>Terlambat</span>
+          {% else %}
+            <span class="badge pending"><span class="dt"></span>Menunggu</span>
+          {% endif %}
+        </td>
+        <td style="font-family:var(--mono); color:var(--text-dim);">{{ t.jatuh_tempo|date:"d M" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" style="text-align:center; color:var(--text-dim); padding:24px;">Belum ada tagihan bulanan.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
